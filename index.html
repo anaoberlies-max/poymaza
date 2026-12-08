@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rótulo Cocriado POYMAΣA</title>
+<meta name="description" content="App da campanha Rótulo Cocriado do iogurte grego POYMAΣA. Os participantes submetem uma ilustração e veem-na aplicada num pote numa paisagem mediterrânica, a comunidade vota por código QR, e a equipa acompanha resultados, doação à IPSS e modera as propostas. Visual moderno em azul egeu, verde-oliva e dourado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: mediterrânico e luminoso, convite a criar — moderno mas com alma artesanal
+   IDEA: uma montra de verão grego: o pote pousado na pedra, com o mar ao fundo
+   PICTURE: cena SVG (céu, mar, casas brancas, oliveira) com o pote que mostra a ilustração ao vivo
+   COLOUR and TYPE: azul egeu dominante, oliva de apoio, dourado de acento; Marcellus para títulos, Manrope no texto
+   LAYOUT: barra de vidro com logo, faixa de fases, hero com formulário à esquerda e cena à direita */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#0b1423);--card:light-dark(#ffffff,#132036);--soft:light-dark(#f2eee4,#18263f);--ink:light-dark(#14213a,#eef0f4);--mute:light-dark(#5b6579,#9eabc0);--navy:light-dark(#1c4596,#8db0ee);--navyf:#1c4596;--deep:#0f2a5c;--olive:light-dark(#5a6b34,#a9bb7c);--gold:light-dark(#b38a3e,#dcb96f);--line:light-dark(#e8e2d4,#233453);--ok:light-dark(#2f7a45,#7cd398);--bad:light-dark(#b23a3a,#f08c8c);--sh:0 1px 2px rgba(15,42,92,.06),0 12px 32px -12px rgba(15,42,92,.22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:46px;padding:11px 22px;border-radius:999px;border:0;background:linear-gradient(135deg,#2556b8,#0f2a5c);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 20px -8px rgba(28,69,150,.6);transition:transform .15s,box-shadow .15s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px -8px rgba(28,69,150,.7)}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn.gold{background:linear-gradient(135deg,#d6b06a,#a77d31);box-shadow:0 8px 20px -8px rgba(167,125,49,.7)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.muted{color:var(--mute)}.small{font-size:14px}
+.eyebrow{font-weight:800;color:var(--gold);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:light-dark(rgba(251,248,242,.82),rgba(11,20,35,.82));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+.brand img{height:48px;width:auto;display:block}
+:root[data-theme=dark] .brand img{background:#f8f4e9;border-radius:10px;padding:4px 8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img{background:#f8f4e9;border-radius:10px;padding:4px 8px}}
+.brand span{font-size:13px;color:var(--mute);border-left:1px solid var(--line);padding-left:14px;line-height:1.3}
+.hd nav.tabs{margin-left:auto}
+nav.tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:999px;overflow-x:auto;max-width:100%}
+nav.tabs a{flex:none;color:var(--mute);text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:15px;transition:background .15s,color .15s}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a.on{background:var(--card);color:var(--navy);box-shadow:0 2px 8px rgba(15,42,92,.12)}
+@media(max-width:700px){.brand span{display:none}.brand img{height:40px}.hd{justify-content:center}}
+</style>
+<header class="top">
+  <div class="wrap hd">
+    <a class="brand" href="#participar"><img src="logo.png" alt="POYMAΣA"><span>Rótulo Cocriado<br>a comunidade desenha o rótulo</span></a>
+    <nav class="tabs" id="tabs">
+      <a href="#participar" data-v="participar">Participar</a>
+      <a href="#galeria" data-v="galeria">Galeria</a>
+      <a href="#votar" data-v="votar">Votar</a>
+      <a href="#resultados" data-v="resultados">Resultados</a>
+    </nav>
+    <button class="btn ghost" id="authBtn" type="button" style="min-height:42px;padding:8px 18px">Entrar</button>
+  </div>
+</header>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:22px 0 0;position:relative}
+.ph{position:relative;padding:0 12px 0 0;display:grid;gap:2px;align-content:start}
+.ph::before{content:"";height:4px;border-radius:4px;background:var(--line);margin-bottom:10px}
+.ph b{font-size:13px;color:var(--mute);font-weight:800}
+.ph span{font-weight:700;font-size:15px}
+.ph.done::before{background:var(--olive)}
+.ph.on::before{background:linear-gradient(90deg,var(--gold),#e8cf94)}
+.ph.on b{color:var(--gold)}
+.ph.on span::after{content:" · agora";color:var(--gold);font-weight:800}
+#status{font-size:14px;color:var(--mute);margin:12px 0 0;display:flex;align-items:center;gap:8px}
+#status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+@media(max-width:600px){.steps{margin-top:16px}.ph span{font-size:13px;line-height:1.3}.ph b{font-size:12px}.ph.on span::after{content:none}.top{position:static}}
+</style>
+<main class="wrap">
+<div class="steps" id="phases">
+  <div class="ph" data-p="propostas"><b>Abr.–Mai.</b><span>Propostas de ilustração</span></div>
+  <div class="ph" data-p="votacao"><b>Jun.</b><span>Votação por QR</span></div>
+  <div class="ph" data-p="edicao"><b>Set.–Out.</b><span>Edição limitada de 300.000 potes</span></div>
+</div>
+<div id="status">A ligar à base de dados da campanha…</div>
+
+<style>
+.view{display:none;padding:28px 0 64px}.view.on{display:block;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(36px,5vw,58px);margin:6px 0 14px}
+.hero h1 em{font-style:normal;color:var(--navy)}
+.lead{font-size:18px;color:var(--mute);max-width:34em;margin:0 0 24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,2.5vw,28px);box-shadow:var(--sh)}
+.f{display:grid;gap:16px}.f label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.f input[type=text],.f textarea,.f select,.in{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);transition:border-color .15s,box-shadow .15s}
+.f input[type=text]:focus,.f textarea:focus,.in:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4px light-dark(rgba(28,69,150,.12),rgba(141,176,238,.18))}
+.f textarea{min-height:92px;resize:vertical}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.drop{border:2px dashed light-dark(#cdd7ea,#2f4468);border-radius:18px;padding:20px;text-align:center;background:light-dark(#f5f8fd,#101c31);cursor:pointer;display:grid;gap:4px;justify-items:center;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--navy);background:light-dark(#edf2fb,#15243f)}
+.drop svg{width:34px;height:34px;color:var(--navy)}
+.chk{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important;font-size:14px!important;color:var(--mute)}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#1c4596}
+.scene{border-radius:28px;overflow:hidden;position:sticky;top:96px;box-shadow:var(--sh);background:#cfe3f5}
+.scene svg{width:100%;height:auto;display:block}
+.cap{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cap span{background:rgba(255,255,255,.88);color:#14213a;backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.msg{font-weight:700;font-size:15px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.stat{padding:18px;border-radius:20px;background:var(--soft)}
+.stat b{display:block;font-family:Marcellus,serif;font-size:clamp(26px,3vw,36px);font-weight:400;color:var(--navy);white-space:nowrap;line-height:1.1}
+.stat span{font-size:14px;color:var(--mute)}
+.stat.g{background:var(--olive);color:#fff}.stat.g b,.stat.g span{color:#fff}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.scene{position:relative;top:0;order:-1}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.duo{grid-template-columns:1fr}.cap{display:none}}
+</style>
+<section class="view" id="v-participar">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Concurso aberto à comunidade</span>
+      <h1>Desenha o rótulo da <em>edição limitada</em></h1>
+      <p class="lead">Envia a tua ilustração e vê-a já no pote. A mais votada em junho chega a 300.000 potes, com o teu nome.</p>
+      <form class="f panel" id="form" novalidate>
+        <div class="duo">
+          <label>Nome do autor
+            <input type="text" id="fAuthor" maxlength="40" autocomplete="name" placeholder="Como aparece no pote" required></label>
+          <label>Título da ilustração
+            <input type="text" id="fTitle" maxlength="60" placeholder="Ex.: Manhã em Oia" required></label>
+        </div>
+        <label>Descrição curta <span class="muted small" id="cnt" style="font-weight:500">0/280</span>
+          <textarea id="fDesc" maxlength="280" placeholder="O que inspirou a tua ilustração?"></textarea></label>
+        <div>
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Escolher ficheiro da ilustração">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+            <b>Escolhe ou larga a ilustração</b><span class="muted small">PNG, JPG ou WebP · até 10 MB · quadrado funciona melhor</span>
+            <span class="small" id="fname" style="font-weight:700;color:var(--navy)"></span>
+          </div>
+          <input type="file" id="fFile" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <label class="chk"><input type="checkbox" id="fOk"> <span>Confirmo que a ilustração é original e minha, e aceito o regulamento: em caso de vitória, cedo à POYMAΣA o direito de a usar na edição limitada.</span></label>
+        <button class="btn" id="fSend" type="submit">Enviar proposta</button>
+        <div class="msg" id="fMsg" role="status"></div>
+        <p class="muted small" id="mine" style="margin:0"></p>
+      </form>
+    </div>
+    <div class="scene" aria-label="Pré-visualização do pote">
+      <svg id="pot" viewBox="0 0 520 600" role="img" aria-label="Pote POYMAΣA com a ilustração, numa paisagem grega">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc6ea"/><stop offset=".55" stop-color="#e6f0f8"/><stop offset="1" stop-color="#f7efe0"/></linearGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fb7"/><stop offset="1" stop-color="#1c4596"/></linearGradient>
+          <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6d6"/><stop offset="1" stop-color="#d9ccb4"/></linearGradient>
+          <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+          <clipPath id="win"><rect x="125" y="168" width="150" height="150" rx="75"/></clipPath>
+          <path id="leaf" d="M0 0c10-6 26-6 36 0-10 6-26 6-36 0z"/>
+        </defs>
+        <rect width="520" height="600" fill="url(#sky)"/>
+        <circle cx="96" cy="92" r="34" fill="#fff6dc" opacity=".9"/>
+        <path d="M0 250q60-22 130-14t120 6 130-16 140 10v40H0z" fill="#8fa9c6" opacity=".55"/>
+        <rect y="268" width="520" height="140" fill="url(#sea)"/>
+        <path d="M0 290h520M0 318h520M0 352h520" stroke="#fff" stroke-opacity=".12" stroke-width="2" stroke-dasharray="40 30"/>
+        <g transform="translate(372 150)">
+          <rect x="0" y="70" width="148" height="90" fill="#fbfbf8"/><rect x="30" y="40" width="70" height="44" fill="#fff"/>
+          <path d="M22 70a34 34 0 0 1 68 0z" fill="#1c4596"/><rect x="52" y="18" width="4" height="22" fill="#1c4596"/>
+          <rect x="16" y="100" width="14" height="22" rx="7" fill="#1c4596"/><rect x="58" y="96" width="16" height="26" rx="8" fill="#9db6da"/><rect x="104" y="92" width="14" height="22" rx="7" fill="#1c4596"/>
+          <rect x="-40" y="110" width="56" height="50" fill="#f4f1ea"/><rect x="-26" y="126" width="12" height="18" rx="6" fill="#2f6fb7"/>
+        </g>
+        <path d="M0 470q140-40 260-34t260 20v144H0z" fill="url(#stone)"/>
+        <g fill="#6b7d3c">
+          <use href="#leaf" transform="translate(-6 74) rotate(18) scale(2.2)"/><use href="#leaf" transform="translate(10 40) rotate(-14) scale(1.9)"/>
+          <use href="#leaf" transform="translate(30 110) rotate(36) scale(1.7)"/><use href="#leaf" transform="translate(52 22) rotate(-30) scale(1.6)"/>
+        </g>
+        <path d="M-10 60q70 20 110 70" stroke="#5c4a33" stroke-width="3" fill="none"/>
+        <g transform="translate(420 520)"><circle r="20" fill="#b07a3e"/><circle cx="-26" cy="16" r="16" fill="#9e6b33"/><path d="M-6-6q6 6 0 12M10 2q-6 4-2 10" stroke="#6e4720" stroke-width="2" fill="none"/></g>
+        <g transform="translate(78 520)"><ellipse rx="50" ry="14" fill="#e9dfcf"/><ellipse cy="-2" rx="40" ry="9" fill="#e5a83a"/></g>
+        <g id="potG"></g>
+      </svg>
+      <div class="cap"><span>Pré-visualização ao vivo</span><span id="capT">Edição limitada · 300.000 potes</span></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>1.500</b><span>propostas esperadas</span></div>
+    <div class="stat"><b>80.000</b><span>votos por QR</span></div>
+    <div class="stat"><b>300.000</b><span>potes em 9 semanas</span></div>
+    <div class="stat g"><b>15.000 €</b><span>para uma IPSS · 0,05 € por pote</span></div>
+  </div>
+</section>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head h2{font-size:clamp(30px,3.6vw,44px)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar .in{flex:1 1 240px;width:auto;border-radius:999px;padding-inline:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -16px rgba(15,42,92,.35)}
+.card .im{aspect-ratio:1;background:linear-gradient(135deg,#dbe7f5,#f3ece0);display:grid;place-items:center;position:relative}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .code{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.9);color:#14213a;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
+.card .bd{padding:14px 16px 6px;display:grid;gap:4px;flex:1}
+.card h3{font-size:22px}
+.row{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px 16px 16px}
+.row .btn{min-height:40px;padding:8px 16px}
+.pill{font-size:13px;font-weight:800;padding:5px 11px;border-radius:99px;background:light-dark(#eef1e3,#25301a);color:var(--olive);white-space:nowrap}
+.pill.bad{background:light-dark(#f8e1e1,#3a1a1a);color:var(--bad)}.pill.gold{background:linear-gradient(135deg,#f1dfb3,#e0c27f);color:#5a4216}
+.voted{box-shadow:0 0 0 3px var(--gold),var(--sh)}
+.empty{padding:48px 24px;text-align:center;border:2px dashed var(--line);border-radius:24px;display:grid;gap:8px;justify-items:center}
+</style>
+<section class="view" id="v-galeria">
+  <div class="head"><div><span class="eyebrow">Galeria</span><h2>As propostas da comunidade</h2></div>
+  <div class="bar" style="flex:1 1 360px;justify-content:flex-end">
+    <input class="in" id="q" type="search" placeholder="Procurar por título, autor ou código">
+    <select class="in" id="sort" style="flex:0 0 auto"><option value="votes">Mais votadas</option><option value="new">Mais recentes</option></select>
+  </div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+.qrhero{background:linear-gradient(135deg,#1c4596,#0f2a5c);color:#fff;border-radius:28px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:28px;box-shadow:var(--sh)}
+.qrhero h2{font-size:clamp(30px,3.6vw,44px)}
+.qrhero p{opacity:.85}
+.qrhero .in{background:#fff;color:#14213a;border:0;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.big img{width:100%;border-radius:24px;aspect-ratio:1;object-fit:cover;box-shadow:var(--sh)}
+@media(max-width:720px){.big,.qrhero{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-votar">
+  <div class="qrhero">
+    <div><span class="eyebrow" style="color:#e8cf94">Junho · votação</span><h2>Aponta, lê o QR, vota</h2>
+    <p>Lê o QR no ponto de venda ou escreve o código de 5 caracteres da proposta. Um voto por conta, que podes mudar até ao fim de junho.</p></div>
+    <form class="bar" id="codeForm"><input class="in" id="code" placeholder="R7K2Q" maxlength="5" autocapitalize="characters" aria-label="Código da proposta"><button class="btn gold">Abrir proposta</button></form>
+  </div>
+  <div id="voteBox"></div>
+  <p class="muted small">O teu voto fica guardado com o identificador da tua conta, para garantir um voto por pessoa.</p>
+</section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:32px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--sh)}
+.kpi b{display:block;font-size:clamp(30px,3vw,40px);font-family:Marcellus,serif;font-weight:400;color:var(--navy);white-space:nowrap;line-height:1.15}
+.kpi.g{background:linear-gradient(135deg,#6b7d3c,#4d5c2b);color:#fff;border:0}.kpi.n{background:linear-gradient(135deg,#1c4596,#0f2a5c);color:#fff;border:0}
+.kpi.g b,.kpi.n b{color:#fff}
+.meter{height:8px;border-radius:9px;background:var(--soft);margin-top:12px;overflow:hidden}.meter i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--gold),#e8cf94)}
+.rank{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,2.5vw,28px);box-shadow:var(--sh)}
+.rk{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:14px;align-items:center}
+.rk .n0{width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:800;font-size:14px}
+.rk:first-child .n0{background:linear-gradient(135deg,#e7cd8e,#b38a3e);color:#fff}
+.rk .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;margin-bottom:6px}
+.rk .tr{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.rk .tr i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2f6fb7,#1c4596)}
+.rk b{font-variant-numeric:tabular-nums;text-align:right}
+</style>
+<section class="view" id="v-resultados">
+  <div class="head"><div><span class="eyebrow">Resultados em tempo real</span><h2 id="resTitle">Resultados</h2></div></div>
+  <div class="kpis" id="kpis"></div>
+  <h3 style="font-size:26px;margin-bottom:14px">Classificação</h3>
+  <div class="rank" id="rank"></div>
+</section>
+
+</main>
+
+<style>
+dialog{border:0;border-radius:28px;padding:28px;background:var(--card);color:var(--ink);max-width:min(420px,92vw);text-align:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(10,24,50,.55);backdrop-filter:blur(4px)}
+#qrSvg svg{width:100%;max-width:260px;height:auto;background:#fff;padding:12px;border-radius:18px;margin:12px 0}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+</style>
+<dialog id="qrDlg">
+  <h3 style="font-size:26px" id="qrT"></h3>
+  <p class="muted small" id="qrC" style="margin:4px 0 0"></p>
+  <div id="qrSvg"></div>
+  <p class="small muted" id="qrUrl" style="word-break:break-all"></p>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="qrCopy">Copiar ligação</button><button class="btn" id="qrClose">Fechar</button></div>
+</dialog>
+<dialog id="loginDlg">
+  <h3 style="font-size:26px">Entrar para participar</h3>
+  <p class="muted small">Enviamos-te uma ligação por email. Não precisas de palavra-passe.</p>
+  <form class="f" id="loginForm" style="text-align:left;margin-top:12px">
+    <label>Email<input type="text" id="lEmail" inputmode="email" autocomplete="email" placeholder="nome@exemplo.pt"></label>
+    <button class="btn">Enviar ligação</button>
+    <div class="msg" id="lMsg" role="status"></div>
+  </form>
+  <button class="btn ghost" id="lClose" type="button" style="margin-top:12px">Fechar</button>
+  <p class="muted small">Usamos o teu email só para garantir uma proposta e um voto por pessoa. O nome do autor que escreves no formulário fica público na galeria.</p>
+</dialog>
+<footer><div class="wrap">POYMAΣA · Rótulo Cocriado · o rótulo escolhe o design; o sabor vem do teste na Mesa.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>Number(n).toLocaleString('pt-PT');
+const S={sb:null,uid:null,email:'',edit:false,cfg:{phase:'propostas',winner:''},props:[],votes:{},myVote:null,preview:null,file:null};
+const BUCKET='ilustracoes';
+const PH={propostas:'propostas',votacao:'votação',edicao:'edição limitada'};
+
+/* ---------- pote ---------- */
+const key=(y)=>{let d='';for(let x=98;x<300;x+=16)d+=`M${x} ${y+10}V${y}h12v7h-6v-3`;return `<path d="${d}" fill="none" stroke="#1f3a68" stroke-width="1.6"/>`};
+function drawPot(){
+  const a=$('#fAuthor').value.trim()||'o teu nome', t=$('#fTitle').value.trim()||'A tua ilustração';$('#capT').textContent=$('#fAuthor').value.trim()?'Ilustração de '+a:'Edição limitada · 300.000 potes';
+  const img=S.preview?`<image href="${esc(S.preview)}" x="125" y="168" width="150" height="150" preserveAspectRatio="xMidYMid slice" clip-path="url(#win)"/>`
+   :`<g clip-path="url(#win)"><rect x="125" y="168" width="150" height="150" fill="#e6edf7"/><path d="M125 290q40-30 75-8t75-12v48H125z" fill="#1f3a68" opacity=".85"/><circle cx="235" cy="205" r="14" fill="#d4b26a"/><text x="200" y="245" text-anchor="middle" font-size="12" fill="#5d6677" font-family="Nunito Sans">a tua ilustração aqui</text></g>`;
+  $('#potG').setAttribute('transform','translate(60 118)');
+  $('#potG').innerHTML=`<ellipse cx="200" cy="418" rx="130" ry="12" fill="#000" opacity=".12"/>
+  <path d="M68 76h264l-30 334H98z" fill="#fbf8f1"/>
+  <ellipse cx="200" cy="76" rx="138" ry="22" fill="#f4efe4" stroke="#1f3a68" stroke-width="3"/>
+  <ellipse cx="200" cy="72" rx="118" ry="14" fill="none" stroke="#d4b26a" stroke-width="1"/>
+  <rect x="88" y="104" width="224" height="16" fill="#fbf8f1"/>${key(106)}
+  <image href="logo.png" x="139" y="118" width="122" height="46"/>
+  <circle cx="200" cy="243" r="79" fill="none" stroke="#d4b26a" stroke-width="1.5"/>${img}
+  <text x="200" y="344" text-anchor="middle" font-family="Nunito Sans" font-weight="800" font-size="11" letter-spacing="2" fill="#1f3a68">IOGURTE GREGO · EDIÇÃO LIMITADA</text>
+  <text x="200" y="362" text-anchor="middle" font-family="Nunito Sans" font-size="11" fill="#a8853f">«${esc(t)}» · ${$('#fAuthor').value.trim()?'ilustração de '+esc(a):'com o teu nome'}</text>
+  ${key(378)}<path d="M68 76h264l-30 334H98z" fill="url(#sh)"/>`;
+}
+
+/* ---------- formulário ---------- */
+const fi=$('#fFile'),dr=$('#drop');
+function takeFile(f){if(!f)return;if(!/^image\//.test(f.type)){msg('#fMsg','Escolhe um ficheiro de imagem.',0);return}
+  if(f.size>10*1024*1024){msg('#fMsg','O ficheiro tem mais de 10 MB.',0);return}
+  S.file=f;if(S.preview&&S.preview.startsWith('blob:'))URL.revokeObjectURL(S.preview);S.preview=URL.createObjectURL(f);$('#fname').textContent=f.name;drawPot()}
+dr.addEventListener('click',()=>fi.click());dr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}});
+fi.addEventListener('change',()=>takeFile(fi.files[0]));
+['dragover','dragenter'].forEach(ev=>dr.addEventListener(ev,e=>{e.preventDefault();dr.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>dr.addEventListener(ev,e=>{e.preventDefault();dr.classList.remove('over')}));
+dr.addEventListener('drop',e=>takeFile(e.dataTransfer.files[0]));
+['#fAuthor','#fTitle'].forEach(s=>$(s).addEventListener('input',drawPot));
+$('#fDesc').addEventListener('input',e=>$('#cnt').textContent=e.target.value.length+'/280');
+function msg(sel,t,ok){const m=$(sel);m.textContent=t;m.className='msg '+(ok?'ok':'bad')}
+const mkCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=A[Math.floor(Math.random()*A.length)];return c};
+let sending=false;
+$('#form').addEventListener('submit',async e=>{
+  e.preventDefault();if(sending)return;
+  const mine=S.props.find(p=>p.uid===S.uid);
+  const author=$('#fAuthor').value.trim(),title=$('#fTitle').value.trim(),descr=$('#fDesc').value.trim();
+  if(!S.sb)return msg('#fMsg','A app ainda não está ligada à base de dados.',0);
+  if(!S.uid){openLogin();return msg('#fMsg','Entra com o teu email para participar.',0)}
+  if(S.cfg.phase!=='propostas')return msg('#fMsg','A fase de propostas está fechada.',0);
+  if(!author||!title)return msg('#fMsg','Preenche o nome do autor e o título.',0);
+  if(!S.file&&!mine)return msg('#fMsg','Falta a ilustração.',0);
+  if(!$('#fOk').checked)return msg('#fMsg','Confirma a autoria e o regulamento.',0);
+  sending=true;$('#fSend').disabled=true;msg('#fMsg','A enviar…',1);
+  try{
+    let image_path=mine?.path||'';
+    if(S.file){
+      const ext=({'image/png':'png','image/jpeg':'jpg','image/webp':'webp'})[S.file.type]||'img';
+      image_path=`${S.uid}/${Date.now()}.${ext}`;
+      const up=await S.sb.storage.from(BUCKET).upload(image_path,S.file,{contentType:S.file.type,upsert:false});
+      if(up.error)throw up.error;
+    }
+    if(mine){
+      const r=await S.sb.from('proposals').update({author,title,descr,image_path,updated_at:new Date().toISOString()}).eq('id',mine.id);
+      if(r.error)throw r.error;
+    }else{
+      let r;for(let i=0;i<4;i++){r=await S.sb.from('proposals').insert({author,title,descr,image_path,code:mkCode()});if(!r.error||r.error.code!=='23505'||/user_id/.test(r.error.message))break}
+      if(r.error)throw r.error;
+    }
+    S.file=null;msg('#fMsg',mine?'Proposta atualizada.':'Proposta enviada. Obrigado!',1);await loadAll();
+  }catch(err){console.error(err);msg('#fMsg',/row-level|policy/i.test(err.message||'')?'A fase de propostas está fechada.':'Não foi possível enviar. Tenta de novo.',0)}
+  sending=false;$('#fSend').disabled=false;
+});
+
+/* ---------- dados derivados ---------- */
+const imgOf=p=>p.img||'';
+const vis=()=>S.props.filter(p=>p.status!=='rejeitada');
+const cnt=id=>S.votes[id]||0;
+const totalVotes=()=>Object.values(S.votes).reduce((a,b)=>a+b,0);
+const qrUrl=p=>location.origin+location.pathname+'#r-'+p.code.toLowerCase();
+
+/* ---------- galeria ---------- */
+function card(p){
+  const st=p.status||'pendente',img=imgOf(p),mine=S.myVote===p.id,canVote=S.cfg.phase==='votacao';
+  return `<article class="card ${mine?'voted':''}"><div class="im">${img?`<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy">`:'<span class="muted">sem imagem</span>'}<span class="code">${esc(p.code)}</span></div>
+  <div class="bd"><h3>${esc(p.title)}</h3><span class="muted small">por ${esc(p.author)}</span>${p.desc?`<span class="small">${esc(p.desc)}</span>`:''}</div>
+  <div class="row"><span class="pill ${st==='rejeitada'?'bad':''} ${S.cfg.winner===p.id?'gold':''}">${S.cfg.winner===p.id?'Vencedora':nf(cnt(p.id))+' votos'}</span>
+  <span style="display:flex;gap:6px">${canVote?`<button class="btn ${mine?'':'ghost'}" data-vote="${esc(p.id)}">${mine?'Votado':'Votar'}</button>`:''}<button class="btn ghost" data-qr="${esc(p.id)}" aria-label="Ver QR">QR</button></span></div></article>`;
+}
+function renderGrid(){
+  const q=$('#q').value.trim().toLowerCase();let L=vis().filter(p=>!q||(p.title+' '+p.author+' '+p.code).toLowerCase().includes(q));
+  L.sort($('#sort').value==='votes'?(a,b)=>cnt(b.id)-cnt(a.id)||b.created-a.created:(a,b)=>b.created-a.created);
+  $('#grid').innerHTML=L.length?L.map(card).join(''):`<div class="empty" style="grid-column:1/-1"><h3 style="font-size:22px">${q?'Nenhuma proposta encontrada':'Ainda não há propostas'}</h3><p class="muted">${q?'Experimenta outro termo.':'Sê a primeira pessoa a desenhar o rótulo.'}</p>${q?'':'<a class="btn" href="#participar">Participar</a>'}</div>`;
+}
+$('#q').addEventListener('input',renderGrid);$('#sort').addEventListener('change',renderGrid);
+
+/* ---------- votar ---------- */
+async function vote(id){
+  if(!S.sb)return alertBox('A app ainda não está ligada à base de dados.');
+  if(!S.uid){openLogin();return}
+  if(S.cfg.phase!=='votacao')return alertBox('A votação abre em junho.');
+  const r=await S.sb.from('votes').upsert({user_id:S.uid,proposal_id:id,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  if(r.error){console.error(r.error);return alertBox('Não foi possível registar o voto.')}
+  await loadAll();
+}
+function alertBox(t){$('#voteBox').insertAdjacentHTML('afterbegin',`<p class="msg bad">${esc(t)}</p>`);location.hash='votar'}
+function renderVote(){
+  const h=location.hash.slice(1),code=h.startsWith('r-')?h.slice(2).toUpperCase():'';
+  const p=code&&S.props.find(x=>x.code===code);
+  if(!code){const m=S.props.find(x=>x.id===S.myVote);$('#voteBox').innerHTML=m?`<p>O teu voto atual: <b>${esc(m.title)}</b> de ${esc(m.author)}.</p>`:'';return}
+  if(!p){$('#voteBox').innerHTML=`<p class="msg bad">Não encontrámos a proposta ${esc(code)}.</p>`;return}
+  const mine=S.myVote===p.id,img=imgOf(p);
+  $('#voteBox').innerHTML=`<div class="big">${img?`<img src="${esc(img)}" alt="${esc(p.title)}">`:'<div class="empty">sem imagem</div>'}
+  <div><p class="muted small">Proposta ${esc(p.code)}</p><h2 style="font-size:clamp(30px,4vw,48px)">${esc(p.title)}</h2><p>de ${esc(p.author)}</p>${p.desc?`<p class="muted">${esc(p.desc)}</p>`:''}
+  <p><b>${nf(cnt(p.id))}</b> votos</p>${S.cfg.phase==='votacao'?`<button class="btn" data-vote="${esc(p.id)}" ${mine?'disabled':''}>${mine?'Já votaste nesta proposta':'Votar nesta proposta'}</button>`:`<p class="muted">A votação decorre em junho.</p>`}</div></div>`;
+}
+$('#codeForm').addEventListener('submit',e=>{e.preventDefault();const c=$('#code').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');if(c)location.hash='r-'+c});
+
+/* ---------- resultados ---------- */
+function renderRes(){
+  const L=vis(),tv=totalVotes();
+  const k=(t,v,meta,sub,cls='')=>`<div class="kpi ${cls}"><span class="small">${t}</span><b>${v}</b><span class="small">${sub}</span>${meta?`<div class="meter"><i style="width:${Math.min(100,meta*100).toFixed(1)}%"></i></div>`:''}</div>`;
+  $('#kpis').innerHTML=k('Propostas',nf(L.length),L.length/1500,'meta 1.500')+k('Votos',nf(tv),tv/80000,'meta 80.000')+k('Edição limitada','300.000',0,'potes em 9 semanas')+k('Doação à IPSS','15.000 €',0,'0,05 € por pote','g')+k('Orçamento','30.000 €',0,'campanha completa','n');
+  const w=S.props.find(p=>p.id===S.cfg.winner);$('#resTitle').textContent=w?`Vencedora: «${w.title}» de ${w.author}`:'Resultados';
+  const R=[...L].sort((a,b)=>cnt(b.id)-cnt(a.id)).slice(0,15),mx=Math.max(1,...R.map(p=>cnt(p.id)));
+  $('#rank').innerHTML=R.length?R.map((p,i)=>`<div class="rk"><span class="n0">${i+1}</span><div><div class="lab">${esc(p.title)} <span class="muted" style="font-weight:500">· ${esc(p.author)}</span></div><div class="tr"><i style="width:${(cnt(p.id)/mx*100).toFixed(1)}%"></i></div></div><b>${nf(cnt(p.id))}</b></div>`).join(''):'<p class="muted">Sem votos ainda.</p>';
+}
+
+
+function openQR(id){const p=S.props.find(x=>x.id===id);if(!p)return;
+  $('#qrT').textContent=p.title;$('#qrC').textContent='Código '+p.code+' · '+p.author;
+  {const u=qrUrl(p);try{const q=qrcode(0,'M');q.addData(u);q.make();$('#qrSvg').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(_){$('#qrSvg').innerHTML=''}$('#qrUrl').textContent=u}
+  $('#qrDlg').showModal()}
+$('#qrClose').addEventListener('click',()=>$('#qrDlg').close());
+$('#qrCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#qrUrl').textContent);$('#qrCopy').textContent='Copiado'}catch(_){$('#qrCopy').textContent='Seleciona e copia'}setTimeout(()=>$('#qrCopy').textContent='Copiar ligação',1800)});
+
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.vote)vote(b.dataset.vote);if(b.dataset.qr)openQR(b.dataset.qr);
+});
+
+/* ---------- navegação ---------- */
+function route(){
+  let h=location.hash.slice(1)||'participar';const v=h.startsWith('r-')?'votar':h;
+  const views=['participar','galeria','votar','resultados'],cur=views.includes(v)?v:'participar';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+cur));
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur));
+  renderAll();
+}
+function renderAll(){
+  const order=['propostas','votacao','edicao'],pi=order.indexOf(S.cfg.phase);document.querySelectorAll('.ph').forEach(d=>{const k=order.indexOf(d.dataset.p);d.classList.toggle('on',k===pi);d.classList.toggle('done',k<pi)});
+  const mine=S.props.find(p=>p.uid===S.uid);
+  $('#mine').textContent=mine?`Já enviaste «${mine.title}» (código ${mine.code}). Se enviares de novo, a proposta é substituída.`:'Uma proposta por pessoa.';
+  $('#fSend').textContent=mine?'Atualizar proposta':'Enviar proposta';
+  $('#fSend').disabled=S.cfg.phase!=='propostas';
+  $('#authBtn').textContent=S.uid?'Sair':'Entrar';$('#authBtn').title=S.email||'';
+  renderGrid();renderVote();renderRes();
+}
+addEventListener('hashchange',route);drawPot();route();
+
+/* ---------- login ---------- */
+function openLogin(){$('#lMsg').textContent='';$('#loginDlg').showModal();setTimeout(()=>$('#lEmail').focus(),50)}
+$('#lClose').addEventListener('click',()=>$('#loginDlg').close());
+$('#authBtn').addEventListener('click',async()=>{if(!S.sb)return;if(S.uid){await S.sb.auth.signOut()}else openLogin()});
+$('#loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();const email=$('#lEmail').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return msg('#lMsg','Escreve um email válido.',0);
+  try{localStorage.setItem('poymaza_back',location.hash)}catch(_){}
+  msg('#lMsg','A enviar…',1);
+  const {error}=await S.sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+  msg('#lMsg',error?'Não foi possível enviar o email. Tenta daqui a pouco.':'Enviámos-te uma ligação. Abre o email neste mesmo dispositivo.',!error);
+});
+
+/* ---------- ligação aos dados (Supabase) ---------- */
+async function loadAll(){
+  const sb=S.sb;
+  const [st,pr,vc,mv]=await Promise.all([
+    sb.from('settings').select('phase,winner').eq('id',1).maybeSingle(),
+    sb.from('proposals').select('id,user_id,author,title,descr,image_path,code,status,created_at').order('created_at',{ascending:false}),
+    sb.rpc('vote_counts'),
+    S.uid?sb.from('votes').select('proposal_id').eq('user_id',S.uid).maybeSingle():Promise.resolve({data:null})
+  ]);
+  if(pr.error||st.error){console.error(pr.error||st.error);$('#status').textContent='Não foi possível ler os dados da campanha.';return}
+  if(st.data)S.cfg={phase:st.data.phase,winner:st.data.winner||''};
+  S.props=(pr.data||[]).map(r=>({id:r.id,uid:r.user_id,author:r.author,title:r.title,desc:r.descr,code:r.code,status:r.status,created:Date.parse(r.created_at),
+    path:r.image_path,img:r.image_path?sb.storage.from(BUCKET).getPublicUrl(r.image_path).data.publicUrl:''}));
+  S.votes={};(vc.data||[]).forEach(r=>S.votes[r.proposal_id]=Number(r.votes));
+  S.myVote=mv.data?.proposal_id||null;
+  $('#status').textContent=`Fase atual: ${PH[S.cfg.phase]||S.cfg.phase}${S.email?' · sessão iniciada como '+S.email:''}`;
+  route();
+}
+(async()=>{
+  const C=window.POYMAZA_CONFIG||{};
+  if(!window.supabase||!C.supabaseUrl||/XXXX/.test(C.supabaseUrl)){$('#status').textContent='Falta configurar o Supabase em config.js. Por agora só funciona a pré-visualização do pote.';return}
+  S.sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
+  S.sb.auth.onAuthStateChange((ev,session)=>{
+    S.uid=session?.user?.id||null;S.email=session?.user?.email||'';
+    if(ev==='SIGNED_IN'){
+      if(location.search.includes('code=')){let back='';try{back=localStorage.getItem('poymaza_back')||'';localStorage.removeItem('poymaza_back')}catch(_){}history.replaceState(null,'',location.pathname+(back||location.hash))}
+      if($('#loginDlg').open)$('#loginDlg').close();
+    }
+    setTimeout(loadAll,0);
+  });
+  await loadAll();
+  setInterval(()=>{if(!document.hidden)loadAll()},20000);
+})();
+}
+</script>
+</body>
+</html>
